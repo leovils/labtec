@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Laboratório interativo das técnicas de pesquisa do estudo Preço & Competitividade — QuorumBrasil, Método NEXO. BWS, Van Westendorp, Gabor-Granger, TOPSIS, DEA, fsQCA, NCA, Análise de Conteúdo e Monte Carlo.">
+<meta name="theme-color" content="#0A1626">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Laboratório de Técnicas · QuorumBrasil">
+<meta property="og:description" content="Demonstradores interativos de 9 técnicas de pesquisa de mercado, com dados ilustrativos de locação de equipamentos.">
+<meta name="author" content="QuorumBrasil">
+<title>Laboratório de Técnicas · Preço & Competitividade · Mills</title>
+<style>
+:root{
+  --navy:#0D1C3B; --navy-deep:#0A1626; --gold:#D4931B; --gold-lt:#E8B85A;
+  --blue:#1A3F73; --ink:#17223B; --mute:#5B6B86; --paper:#F5F7FB; --card:#FFFFFF;
+  --line:#DCE3EE; --good:#2E7D5B; --bad:#B5483B; --gold-tint:#FBF3E4; --blue-tint:#EEF3FA;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:var(--serif)}
+a{color:inherit}
+
+/* hero */
+.hero{background:var(--navy-deep);color:#fff;padding:34px 28px 30px;position:relative;overflow:hidden}
+.hero .lens{position:absolute;right:-40px;top:-60px;width:300px;height:300px;border:1.5px solid #16294a;border-radius:50%}
+.hero .lens2{position:absolute;right:30px;top:60px;width:150px;height:150px;border:6px solid #142747;border-radius:50%}
+.hero .handle{position:absolute;right:170px;top:230px;width:90px;height:4px;background:#16294a;transform:rotate(45deg)}
+.eyebrow{color:var(--gold-lt);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.hero h1{font-size:30px;line-height:1.12;margin:8px 0 6px;max-width:760px}
+.hero p.sub{color:#9db0ce;font-size:14px;max-width:680px}
+.brandtag{display:inline-block;margin-top:14px;background:var(--gold);color:var(--navy-deep);font-weight:700;font-size:12px;padding:6px 14px;border-radius:6px}
+
+/* shell */
+.shell{display:grid;grid-template-columns:268px 1fr;gap:0;max-width:1240px;margin:0 auto}
+.nav{background:#fff;border-right:1px solid var(--line);padding:18px 0;position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto}
+.nav .grp{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700;padding:14px 22px 6px}
+.nav button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;padding:9px 22px;cursor:pointer;font-family:var(--sans);font-size:13.5px;color:var(--mute);border-left:3px solid transparent}
+.nav button .n{font-family:var(--serif);font-weight:700;color:var(--navy);min-width:14px}
+.nav button:hover{background:var(--paper)}
+.nav button.active{background:var(--blue-tint);border-left-color:var(--gold);color:var(--navy);font-weight:600}
+.main{padding:26px 30px 60px;min-width:0}
+
+/* technique panel */
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tnum{font-family:var(--serif);font-size:13px;color:var(--gold);font-weight:700;letter-spacing:1px}
+.panel h2{font-size:24px;color:var(--navy);margin:2px 0 4px}
+.q{color:var(--mute);font-size:14.5px;max-width:720px;margin-bottom:14px}
+.cati{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.cati .chip{font-size:12px;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:#fff}
+.cati .tel{background:var(--gold-tint);border-color:#eedcb6}
+.cati .bo{background:var(--blue-tint);border-color:#d6e2f2}
+.cati b{color:var(--navy)}
+.about{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:18px;font-size:13.5px;color:var(--ink);line-height:1.52;max-width:840px}
+.about .about-l{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:5px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(20,40,80,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid12{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+@media(max-width:900px){.grid2,.grid12{grid-template-columns:1fr}}
+.lbl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:10px}
+.readout{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.stat{background:var(--paper);border-radius:9px;padding:10px 14px;min-width:96px}
+.stat .v{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy)}
+.stat .k{font-size:11px;color:var(--mute)}
+.interp{margin-top:14px;font-size:13.5px;color:var(--ink);background:var(--gold-tint);border-radius:9px;padding:12px 14px}
+.interp b{color:var(--navy)}
+
+button.act{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)}
+button.act:hover{background:var(--blue)}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+button.ghost:hover{background:var(--paper)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+input[type=range]{width:100%;accent-color:var(--gold)}
+.slider{margin-bottom:12px}
+.slider .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.slider .top b{color:var(--navy)}
+table.dm{width:100%;border-collapse:collapse;font-size:13px}
+table.dm th,table.dm td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:center}
+table.dm th{color:var(--mute);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+table.dm td:first-child,table.dm th:first-child{text-align:left;font-weight:600;color:var(--navy)}
+table.dm tr.mills td{background:var(--gold-tint)}
+table.dm input{width:54px;padding:4px;border:1px solid var(--line);border-radius:5px;text-align:center;font-family:var(--sans)}
+
+.bschoice{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.bsrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;background:var(--paper);border-radius:9px;padding:8px 10px}
+.bsrow .name{font-size:14px;font-weight:600;color:var(--navy)}
+.bspick{border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--mute)}
+.bspick.best.on{background:var(--good);border-color:var(--good);color:#fff}
+.bspick.worst.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.progress{font-size:12px;color:var(--mute);margin:4px 0 8px}
+
+.chip-cat{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:var(--sans);margin:3px}
+.chip-cat.on{color:#fff;border-color:transparent}
+.verbatim{background:var(--paper);border-radius:9px;padding:11px 13px;margin-bottom:9px;font-size:13.5px}
+.verbatim .q{font-style:italic;color:var(--ink);margin:0 0 7px;max-width:none}
+.cats{display:flex;flex-wrap:wrap;gap:2px}
+
+.scatter-wrap{touch-action:none;user-select:none}
+.foot{max-width:1240px;margin:0 auto;padding:18px 30px 40px;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+.foot b{color:var(--navy)}
+
+/* mobile nav */
+.mobtoggle{display:none}
+@media(max-width:760px){
+  .shell{grid-template-columns:1fr}
+  .nav{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:block}
+  .mobtoggle{display:block;width:100%;text-align:left;background:var(--navy);color:#fff;border:none;padding:13px 20px;font-size:14px;font-weight:600;cursor:pointer}
+  .hero h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lens"></div><div class="lens2"></div><div class="handle"></div>
+  <div class="eyebrow">QuorumBrasil · Método NEXO · Laboratório de técnicas</div>
+  <h1>Como cada técnica do estudo transforma uma resposta de telefone em decisão</h1>
+  <p class="sub">Demonstradores interativos das técnicas previstas na proposta de <b>Preço &amp; Competitividade</b> para a Mills (locação de equipamentos). Mexa nos controles — os dados são ilustrativos.</p>
+  <span class="brandtag">Proposta QB262458</span>
+</header>
+
+<button class="mobtoggle" onclick="document.querySelector('.nav').classList.toggle('open')">☰ Técnicas</button>
+
+<div class="shell">
+  <nav class="nav" id="nav"></nav>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="foot">
+  <b>QuorumBrasil</b> — a pesquisa de mercado, com um toque de consultoria. Dados ilustrativos para fins de demonstração metodológica; não representam resultados reais da Mills. Atributos baseados no escopo da proposta (disponibilidade, suporte técnico, SLA/mobilização, confiabilidade, flexibilidade, logística, preço, relacionamento).
+</div>
+
+<script>
+/* ============ helpers ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const ce=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const BRL=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const fmt=(v,d=2)=>v.toFixed(d).replace('.',',');
+function rng(seed){let s=seed||1;return ()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};}
+
+/* simple SVG charts */
+function barChart(data,{w=440,h=240,max=null,fmtV=v=>fmt(v),neg=false}={}){
+  const pad={l:128,r:34,t:8,b:8}, bw=w-pad.l-pad.r, n=data.length, gap=8;
+  const bh=(h-pad.t-pad.b-gap*(n-1))/n;
+  const mx=max!=null?max:Math.max(...data.map(d=>Math.abs(d.value)))*1.05||1;
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" font-family="var(--sans)">`;
+  if(neg){const zx=pad.l+bw/2;s+=`<line x1="${zx}" y1="${pad.t}" x2="${zx}" y2="${h-pad.b}" stroke="#cdd6e6"/>`;}
+  data.forEach((d,i)=>{
+    const y=pad.t+i*(bh+gap);
+    const col=d.color||'#1A3F73';
+    if(neg){const zx=pad.l+bw/2, len=(d.value/mx)*(bw/2);
+      s+=`<rect x="${d.value>=0?zx:zx+len}" y="${y}" width="${Math.abs(len)}" height="${bh}" rx="3" fill="${col}"/>`;
+    }else{const len=Math.max(0,(d.value/mx)*bw);
+      s+=`<rect x="${pad.l}" y="${y}" width="${len}" height="${bh}" rx="3" fill="${col}"/>`;
+      s+=`<text x="${pad.l+len+6}" y="${y+bh/2+4}" font-size="12" fill="#17223B" font-weight="700">${fmtV(d.value)}</text>`;}
+    s+=`<text x="${pad.l-8}" y="${y+bh/2+4}" font-size="12.5" fill="${d.hl?'#0D1C3B':'#5B6B86'}" font-weight="${d.hl?700:500}" text-anchor="end">${d.label}</text>`;
+  });
+  return s+'</svg>';
+}
+
+/* ============ technique registry ============ */
+const T=[];
+function add(o){T.push(o);}
+
+/* -------- 1. BWS / MaxDiff -------- */
+add({id:'bws',grp:'Atributos',num:'B2',name:'Best-Worst Scaling (BWS / MaxDiff)',
+ question:'Qual o peso relativo de cada atributo na escolha do fornecedor?',
+ tel:'Lê-se 4 atributos por vez: <b>"qual o mais e o menos importante?"</b>',
+ bo:'Escore Best−Worst padronizado → ranking de importância',
+ build(p){
+  const attrs=['Disponibilidade','Suporte técnico','SLA / mobilização','Confiabilidade','Flexibilidade contratual','Logística','Preço','Relacionamento'];
+  // balanced-ish sets of 4 (each appears 4x across 8 sets)
+  const sets=[[0,1,2,3],[4,5,6,7],[0,2,4,6],[1,3,5,7],[0,1,4,5],[2,3,6,7],[0,3,5,6],[1,2,4,7]];
+  const latent={0:1.6,1:0.9,2:1.4,3:1.1,4:0.5,5:0.2,6:1.3,7:-0.2}; // "verdade" p/ simulação
+  let cur=0; const B=Array(8).fill(0),W=Array(8).fill(0),app=Array(8).fill(0);
+  p.innerHTML=`<div class="grid12">
+    <div class="card"><div class="lbl">Conjunto de escolha — telefone</div>
+      <div class="progress" id="bwsProg"></div>
+      <div class="bschoice" id="bwsSet"></div>
+      <div class="btnrow"><button class="act ghost" id="bwsReset">Reiniciar</button>
+      <button class="act" id="bwsSim">Simular 30 respondentes</button></div></div>
+    <div class="card"><div class="lbl">Importância (escore BWS padronizado)</div><div id="bwsChart"></div></div></div>
+    <div class="interp" id="bwsInt">Responda os conjuntos ou simule respondentes para ver o ranking.</div>`;
+  const short=['Disponibilidade','Suporte','SLA','Confiabilidade','Flexibilidade','Logística','Preço','Relacionamento'];
+  function score(){return short.map((a,i)=>({label:a,value:app[i]?(B[i]-W[i])/app[i]:0,hl:false}));}
+  function simulate(){
+    const r=rng(99);
+    for(let resp=0;resp<30;resp++)sets.forEach(idx=>{
+      const u=idx.map(ai=>latent[ai]+(r()-0.5)*1.3);
+      let bi=0,wi=0;u.forEach((v,k)=>{if(v>u[bi])bi=k;if(v<u[wi])wi=k;});
+      idx.forEach(ai=>app[ai]++); B[idx[bi]]++; W[idx[wi]]++;
+    });
+  }
+  function draw(){
+    const sc=score().sort((a,b)=>b.value-a.value);
+    sc.forEach(d=>{d.color=d.value>=0?'#2E7D5B':'#B5483B';});
+    $('#bwsChart',p).innerHTML=barChart(sc,{max:1,neg:true});
+    const top=sc[0],bot=sc[sc.length-1];
+    if(app.some(x=>x))$('#bwsInt',p).innerHTML=`<b>${top.label}</b> é o atributo mais valorizado e <b>${bot.label}</b> o menos. No telefone, o BWS evita o achatamento típico de pedir nota de importância para 8 itens — força a discriminação.`;
+  }
+  function renderSet(){
+    const idx=sets[cur]; const box=$('#bwsSet',p); box.innerHTML='';
+    $('#bwsProg',p).textContent=`Conjunto ${cur+1} de 8 — escolha o melhor e o pior`;
+    let bestSel=null,worstSel=null;
+    idx.forEach(ai=>{
+      const row=ce('div','bsrow');
+      row.innerHTML=`<button class="bspick best" data-a="${ai}">▲ melhor</button>
+        <span class="name">${attrs[ai]}</span>
+        <button class="bspick worst" data-a="${ai}">▼ pior</button>`;
+      box.appendChild(row);
+    });
+    box.querySelectorAll('.bspick.best').forEach(btn=>btn.onclick=()=>{
+      box.querySelectorAll('.best').forEach(b=>b.classList.remove('on'));btn.classList.add('on');bestSel=+btn.dataset.a;commit();});
+    box.querySelectorAll('.bspick.worst').forEach(btn=>btn.onclick=()=>{
+      box.querySelectorAll('.worst').forEach(b=>b.classList.remove('on'));btn.classList.add('on');worstSel=+btn.dataset.a;commit();});
+    function commit(){ if(bestSel!=null&&worstSel!=null&&bestSel!==worstSel){
+      idx.forEach(ai=>app[ai]++); B[bestSel]++; W[worstSel]++; draw();
+      cur++; if(cur>=sets.length)cur=0; setTimeout(renderSet,260);} }
+  }
+  $('#bwsReset',p).onclick=()=>{B.fill(0);W.fill(0);app.fill(0);cur=0;renderSet();draw();};
+  $('#bwsSim',p).onclick=()=>{simulate();draw();};
+  simulate();renderSet();draw();
+ }});
+
+/* -------- 2. Van Westendorp -------- */
+add({id:'vw',grp:'Preço',num:'B1',name:'Van Westendorp (PSM)',
+ question:'Qual a faixa de preço aceitável e o preço ótimo por diária?',
+ tel:'Quatro perguntas verbais de preço: <b>muito barato, barato, caro, caro demais</b>',
+ bo:'Curvas acumuladas → faixa aceitável (PMC–PME) e preço ótimo (OPP)',
+ build(p){
+  p.innerHTML=`<div class="grid12">
+   <div class="card"><div class="lbl">Posicionamento de preço do segmento</div>
+     <div class="slider"><div class="top"><span>Diária de referência</span><b id="vwLab"></b></div>
+       <input type="range" id="vwMean" min="350" max="900" value="600" step="10"></div>
+     <p style="font-size:12.5px;color:var(--mute)">Mova para simular um segmento que paga mais ou menos pela locação. As quatro curvas e os pontos de cruzamento se ajustam.</p>
+     <div class="readout" id="vwStats"></div></div>
+   <div class="card"><div class="lbl">Curvas de sensibilidade ao preço</div><div id="vwChart"></div>
+     <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mute);margin-top:8px">
+       <span style="color:#2E7D5B">● muito barato</span><span style="color:#7CA9E0">● barato</span>
+       <span style="color:#D4931B">● caro</span><span style="color:#B5483B">● caro demais</span></div></div></div>
+   <div class="interp" id="vwInt"></div>`;
+  function compute(mean){
+   const r=rng(42),N=140,R=[];
+   for(let i=0;i<N;i++){const c=mean*(0.78+0.46*r());R.push({tc:c*0.6,ch:c*0.82,ex:c*1.15,te:c*1.45});}
+   const grid=[];for(let pp=200;pp<=1400;pp+=10)grid.push(pp);
+   const f=(price,key,dir)=>R.filter(x=>dir>0?x[key]<=price:x[key]>=price).length/N;
+   const cur=grid.map(pp=>({p:pp,tc:f(pp,'tc',-1),ch:f(pp,'ch',-1),ex:f(pp,'ex',1),te:f(pp,'te',1)}));
+   const cross=(a,b)=>{for(let i=1;i<cur.length;i++){const d0=cur[i-1][a]-cur[i-1][b],d1=cur[i][a]-cur[i][b];if(d0*d1<=0&&d0!==d1)return cur[i].p;}return null;};
+   return {cur,OPP:cross('tc','te'),IPP:cross('ch','ex'),PMC:cross('tc','ex'),PME:cross('ch','te')};
+  }
+  function chart(cur){
+   const w=440,h=250,pad={l:42,r:14,t:10,b:26};
+   const xs=cur.map(c=>c.p),xmin=Math.min(...xs),xmax=Math.max(...xs);
+   const X=p=>pad.l+((p-xmin)/(xmax-xmin))*(w-pad.l-pad.r), Y=v=>pad.t+(1-v)*(h-pad.t-pad.b);
+   const line=(key,col)=>{let d='';cur.forEach((c,i)=>{d+=(i?'L':'M')+X(c.p).toFixed(1)+' '+Y(c[key]).toFixed(1);});return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2"/>`;}
+   let s=`<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+   for(let g=0;g<=1;g+=0.25)s+=`<line x1="${pad.l}" y1="${Y(g)}" x2="${w-pad.r}" y2="${Y(g)}" stroke="#eef1f7"/><text x="6" y="${Y(g)+4}" font-size="10" fill="#9aa6bb">${g*100|0}%</text>`;
+   s+=line('tc','#2E7D5B')+line('ch','#7CA9E0')+line('ex','#D4931B')+line('te','#B5483B');
+   [[res.PMC,'#5B6B86'],[res.OPP,'#0D1C3B'],[res.PME,'#5B6B86']].forEach(([px])=>{if(px)s+=`<line x1="${X(px)}" y1="${pad.t}" x2="${X(px)}" y2="${h-pad.b}" stroke="#0D1C3B" stroke-dasharray="3 3" stroke-width="1" opacity=".5"/>`;});
+   [xmin,(xmin+xmax)/2,xmax].forEach(px=>s+=`<text x="${X(px)}" y="${h-8}" font-size="10" fill="#9aa6bb" text-anchor="middle">${BRL(px)}</text>`);
+   return s+'</svg>';
+  }
+  let res;
+  function up(){
+   const mean=+$('#vwMean',p).value; $('#vwLab',p).textContent=BRL(mean)+'/dia';
+   res=compute(mean); $('#vwChart',p).innerHTML=chart(res.cur);
+   $('#vwStats',p).innerHTML=`
+     <div class="stat"><div class="v">${res.OPP?BRL(res.OPP):'—'}</div><div class="k">Preço ótimo (OPP)</div></div>
+     <div class="stat"><div class="v">${res.PMC?BRL(res.PMC):'—'}</div><div class="k">Limite inferior (PMC)</div></div>
+     <div class="stat"><div class="v">${res.PME?BRL(res.PME):'—'}</div><div class="k">Limite superior (PME)</div></div>`;
+   $('#vwInt',p).innerHTML=`A <b>faixa de preço aceitável</b> vai de ${res.PMC?BRL(res.PMC):'—'} a ${res.PME?BRL(res.PME):'—'}/dia; abaixo dela o cliente desconfia da qualidade, acima ele desiste. O <b>preço ótimo</b> (${res.OPP?BRL(res.OPP):'—'}) minimiza a resistência. Tudo coletável em 4 perguntas de telefone.`;
+  }
+  $('#vwMean',p).oninput=up; up();
+ }});
+
+/* -------- 3. Gabor-Granger -------- */
+add({id:'gg',grp:'Preço',num:'B1',name:'Gabor-Granger',
+ question:'A que preço a receita esperada é máxima?',
+ tel:'Sequência verbal: <b>"alugaria a R$ X? e a R$ Y?"</b>',
+ bo:'Curva de aceitação × preço → preço que maximiza a receita',
+ build(p){
+  const ladder=[400,500,600,700,800,900,1000];
+  p.innerHTML=`<div class="grid12">
+   <div class="card"><div class="lbl">Sensibilidade ao preço do segmento</div>
+     <div class="slider"><div class="top"><span>Elasticidade</span><b id="ggLab">média</b></div>
+       <input type="range" id="ggElq" min="0" max="100" value="50"></div>
+     <p style="font-size:12.5px;color:var(--mute)">Mais elástico = aceitação cai rápido quando o preço sobe. A barra dourada marca o preço de receita máxima.</p>
+     <div class="readout" id="ggStats"></div></div>
+   <div class="card"><div class="lbl">Aceitação e receita por preço</div><div id="ggChart"></div>
+     <div style="font-size:11.5px;color:var(--mute);margin-top:8px"><span style="color:#1A3F73">● aceitação</span> &nbsp; <span style="color:#D4931B">● índice de receita</span></div></div></div>
+   <div class="interp" id="ggInt"></div>`;
+  function up(){
+   const e=+$('#ggElq',p).value/100; const k=0.004+e*0.012, mid=700;
+   const acc=ladder.map(pr=>1/(1+Math.exp(k*(pr-mid))));
+   const rev=ladder.map((pr,i)=>pr*acc[i]); const rmax=Math.max(...rev); const bi=rev.indexOf(rmax);
+   $('#ggLab',p).textContent=e<.34?'baixa':e<.67?'média':'alta';
+   const w=440,h=250,pad={l:40,r:16,t:12,b:28},n=ladder.length;
+   const X=i=>pad.l+i*(w-pad.l-pad.r)/(n-1), Yc=v=>pad.t+(1-v)*(h-pad.t-pad.b);
+   const Yr=v=>pad.t+(1-v/rmax)*(h-pad.t-pad.b);
+   let s=`<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+   for(let g=0;g<=1;g+=.25)s+=`<line x1="${pad.l}" y1="${Yc(g)}" x2="${w-pad.r}" y2="${Yc(g)}" stroke="#eef1f7"/>`;
+   s+=`<rect x="${X(bi)-16}" y="${pad.t}" width="32" height="${h-pad.t-pad.b}" fill="#FBF3E4"/>`;
+   let dc='';acc.forEach((v,i)=>dc+=(i?'L':'M')+X(i)+' '+Yc(v));
+   let dr='';rev.forEach((v,i)=>dr+=(i?'L':'M')+X(i)+' '+Yr(v));
+   s+=`<path d="${dr}" fill="none" stroke="#D4931B" stroke-width="2.5"/>`;
+   s+=`<path d="${dc}" fill="none" stroke="#1A3F73" stroke-width="2.5"/>`;
+   acc.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${Yc(v)}" r="3.2" fill="#1A3F73"/>`;s+=`<text x="${X(i)}" y="${h-9}" font-size="9.5" fill="#9aa6bb" text-anchor="middle">${ladder[i]}</text>`;});
+   s+='</svg>';
+   $('#ggChart',p).innerHTML=s;
+   $('#ggStats',p).innerHTML=`<div class="stat"><div class="v">${BRL(ladder[bi])}</div><div class="k">Preço de receita máx.</div></div>
+     <div class="stat"><div class="v">${Math.round(acc[bi]*100)}%</div><div class="k">Aceitação no ótimo</div></div>`;
+   $('#ggInt',p).innerHTML=`O preço que maximiza a receita é <b>${BRL(ladder[bi])}/dia</b> (${Math.round(acc[bi]*100)}% de aceitação). Subir além disso ganha margem por locação mas perde volume — o Gabor-Granger mostra exatamente onde está o pico.`;
+  }
+  $('#ggElq',p).oninput=up; up();
+ }});
+
+/* -------- 4. TOPSIS -------- */
+add({id:'topsis',grp:'Imagem',num:'B4',name:'TOPSIS — posicionamento competitivo',
+ question:'Como a Mills se posiciona frente aos concorrentes nos atributos?',
+ tel:'Escalas curtas (0–10) por atributo, Mills vs. concorrentes',
+ bo:'Distância à solução ideal → coeficiente de proximidade e ranking',
+ build(p){
+  const crit=['Disponib.','Suporte','SLA','Flexib.','Preço'];
+  const benefit=[1,1,1,1,0];
+  const rows=[['Mills',8,7,8,7,650],['Concorrente A',6,8,6,5,580],['Concorrente B',9,5,7,6,720],['Concorrente C',5,6,5,8,500]];
+  let weights=[28,18,22,12,20];
+  p.innerHTML=`<div class="grid12">
+   <div class="card"><div class="lbl">Matriz de decisão (edite a Mills)</div>
+     <table class="dm" id="topTbl"></table>
+     <div class="lbl" style="margin-top:16px">Pesos dos critérios (%)</div><div id="topW"></div></div>
+   <div class="card"><div class="lbl">Coeficiente de proximidade (Ci)</div><div id="topChart"></div></div></div>
+   <div class="interp" id="topInt"></div>`;
+  function tbl(){
+   let h=`<tr><th>Fornecedor</th>${crit.map(c=>`<th>${c}</th>`).join('')}</tr>`;
+   rows.forEach((r,ri)=>{h+=`<tr class="${ri===0?'mills':''}"><td>${r[0]}</td>`+
+     crit.map((c,ci)=>ri===0?`<td><input data-c="${ci}" value="${r[ci+1]}"></td>`:`<td>${r[ci+1]}</td>`).join('')+'</tr>';});
+   const T=$('#topTbl',p);T.innerHTML=h;
+   T.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{rows[0][+inp.dataset.c+1]=+inp.value||0;calc();});
+  }
+  function sliders(){
+   $('#topW',p).innerHTML=crit.map((c,i)=>`<div class="slider"><div class="top"><span>${c}</span><b id="tw${i}">${weights[i]}%</b></div><input type="range" data-i="${i}" min="0" max="40" value="${weights[i]}"></div>`).join('');
+   $('#topW',p).querySelectorAll('input').forEach(s=>s.oninput=()=>{weights[+s.dataset.i]=+s.value;$('#tw'+s.dataset.i,p).textContent=s.value+'%';calc();});
+  }
+  function calc(){
+   const M=rows.map(r=>r.slice(1)); const ws=weights.reduce((a,b)=>a+b,0); const w=weights.map(x=>x/ws);
+   const n=crit.length; const norm=Array.from({length:n},(_,j)=>Math.sqrt(M.reduce((s,r)=>s+r[j]*r[j],0))||1);
+   const V=M.map(r=>r.map((x,j)=>(x/norm[j])*w[j]));
+   const best=[],worst=[];for(let j=0;j<n;j++){const col=V.map(r=>r[j]);best[j]=benefit[j]?Math.max(...col):Math.min(...col);worst[j]=benefit[j]?Math.min(...col):Math.max(...col);}
+   const Ci=V.map(r=>{const sp=Math.sqrt(r.reduce((s,v,j)=>s+(v-best[j])**2,0));const sm=Math.sqrt(r.reduce((s,v,j)=>s+(v-worst[j])**2,0));return sm/(sp+sm);});
+   const data=rows.map((r,i)=>({label:r[0],value:Ci[i],hl:i===0,color:i===0?'#D4931B':'#1A3F73'})).sort((a,b)=>b.value-a.value);
+   $('#topChart',p).innerHTML=barChart(data,{max:1,fmtV:v=>fmt(v,3)});
+   const pos=data.findIndex(d=>d.label==='Mills')+1;
+   $('#topInt',p).innerHTML=`Com os pesos atuais, a Mills aparece em <b>${pos}º lugar</b> (Ci=${fmt(data.find(d=>d.label==='Mills').value,3)}). Repare como mudar o peso de <b>Preço</b> ou a nota de <b>Suporte</b> reordena o ranking — é o que liga o BWS (pesos) ao posicionamento.`;
+  }
+  tbl();sliders();calc();
+ }});
+
+/* -------- 5. DEA -------- */
+add({id:'dea',grp:'Imagem',num:'B4',name:'DEA — fronteira value-for-money',
+ question:'Quem entrega mais serviço por real de diária?',
+ tel:'Preço praticado (entrada) e índice de serviço percebido (saída)',
+ bo:'Razão saída/entrada → fronteira de eficiência (CCR 1×1)',
+ build(p){
+  const locs=[{n:'Concorrente A',x:580,y:70},{n:'Concorrente B',x:720,y:82},{n:'Concorrente C',x:500,y:60},{n:'Concorrente D',x:640,y:74}];
+  let mills={n:'Mills',x:650,y:78};
+  p.innerHTML=`<div class="grid12">
+   <div class="card"><div class="lbl">Ajuste a Mills</div>
+     <div class="slider"><div class="top"><span>Diária (entrada)</span><b id="deaPx"></b></div><input type="range" id="deaX" min="450" max="800" value="650" step="10"></div>
+     <div class="slider"><div class="top"><span>Índice de serviço 0–100 (saída)</span><b id="deaPy"></b></div><input type="range" id="deaY" min="40" max="100" value="78"></div>
+     <div class="readout" id="deaStats"></div></div>
+   <div class="card"><div class="lbl">Preço × serviço — fronteira de eficiência</div><div id="deaChart"></div></div></div>
+   <div class="interp" id="deaInt"></div>`;
+  function up(){
+   mills.x=+$('#deaX',p).value; mills.y=+$('#deaY',p).value;
+   $('#deaPx',p).textContent=BRL(mills.x); $('#deaPy',p).textContent=mills.y;
+   const all=[...locs,mills]; const ratios=all.map(l=>l.y/l.x); const mx=Math.max(...ratios);
+   const eff=all.map(l=>(l.y/l.x)/mx);
+   const w=440,h=270,pad={l:44,r:16,t:12,b:30};
+   const xmin=440,xmax=820,ymin=35,ymax=105;
+   const X=v=>pad.l+((v-xmin)/(xmax-xmin))*(w-pad.l-pad.r), Y=v=>pad.t+(1-(v-ymin)/(ymax-ymin))*(h-pad.t-pad.b);
+   let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" class="scatter-wrap">`;
+   // frontier ray from origin with slope mx (best ratio)
+   const fx=xmax, fy=mx*fx;
+   s+=`<line x1="${X(xmin)}" y1="${Y(mx*xmin)}" x2="${X(fx)}" y2="${Y(Math.min(fy,ymax))}" stroke="#2E7D5B" stroke-width="2" stroke-dasharray="5 4"/>`;
+   s+=`<text x="${X(760)}" y="${Y(mx*760)-6}" font-size="10" fill="#2E7D5B">fronteira eficiente</text>`;
+   [xmin,(xmin+xmax)/2,xmax].forEach(v=>s+=`<text x="${X(v)}" y="${h-9}" font-size="10" fill="#9aa6bb" text-anchor="middle">${BRL(v)}</text>`);
+   [40,70,100].forEach(v=>s+=`<text x="8" y="${Y(v)+4}" font-size="10" fill="#9aa6bb">${v}</text>`);
+   all.forEach((l,i)=>{const isM=l.n==='Mills';
+     s+=`<circle cx="${X(l.x)}" cy="${Y(l.y)}" r="${isM?7:5}" fill="${isM?'#D4931B':(eff[i]>0.999?'#2E7D5B':'#1A3F73')}" stroke="#fff" stroke-width="1.5"/>`;
+     s+=`<text x="${X(l.x)+9}" y="${Y(l.y)+4}" font-size="10.5" fill="${isM?'#0D1C3B':'#5B6B86'}" font-weight="${isM?700:500}">${l.n} (${fmt(eff[i],2)})</text>`;});
+   s+='</svg>';
+   $('#deaChart',p).innerHTML=s;
+   const me=eff[all.length-1];
+   $('#deaStats',p).innerHTML=`<div class="stat"><div class="v">${fmt(me,3)}</div><div class="k">Eficiência da Mills</div></div>
+     <div class="stat"><div class="v">${fmt(mills.y/mills.x*100,1)}</div><div class="k">Serviço por R$100</div></div>`;
+   $('#deaInt',p).innerHTML= me>0.999
+     ? `A Mills está <b>sobre a fronteira</b>: nenhum concorrente entrega mais serviço por real. Esse é o argumento de venda value-for-money.`
+     : `A Mills tem eficiência <b>${fmt(me,2)}</b>: para chegar à fronteira, precisaria baixar a diária ou elevar o serviço percebido. Tente arrastar os controles até eficiência 1,00.`;
+  }
+  $('#deaX',p).oninput=up; $('#deaY',p).oninput=up; up();
+ }});
+
+/* -------- 6. fsQCA -------- */
+add({id:'fsqca',grp:'Oportunidades',num:'B5',name:'fsQCA — receitas de conquista',
+ question:'Que combinações de condições levam o cliente a escolher a Mills?',
+ tel:'Condições calibradas a partir das respostas (preço, suporte, SLA, flexibilidade)',
+ bo:'Consistência e cobertura da configuração → receitas suficientes',
+ build(p){
+  const conds=[['preco','Preço competitivo'],['suporte','Suporte alto'],['sla','SLA garantido'],['flex','Flexibilidade']];
+  const cases=[
+   {preco:0.9,suporte:0.8,sla:0.9,flex:0.4,Y:0.9},{preco:0.3,suporte:0.9,sla:0.8,flex:0.7,Y:0.8},
+   {preco:0.8,suporte:0.3,sla:0.4,flex:0.5,Y:0.3},{preco:0.2,suporte:0.4,sla:0.3,flex:0.6,Y:0.2},
+   {preco:0.7,suporte:0.85,sla:0.9,flex:0.8,Y:0.95},{preco:0.6,suporte:0.2,sla:0.5,flex:0.3,Y:0.35},
+   {preco:0.85,suporte:0.7,sla:0.8,flex:0.5,Y:0.85},{preco:0.4,suporte:0.6,sla:0.7,flex:0.9,Y:0.6}];
+  let cfg={preco:null,suporte:1,sla:1,flex:null};
+  p.innerHTML=`<div class="grid12">
+   <div class="card"><div class="lbl">Monte a configuração (receita)</div>
+     <div id="fsCfg"></div>
+     <p style="font-size:12px;color:var(--mute);margin-top:8px">Para cada condição: <b>presente</b> (alta), <b>ausente</b> (baixa) ou <b>indiferente</b>. Uma receita é suficiente quando a consistência ≥ 0,80.</p>
+     <div class="readout" id="fsStats"></div></div>
+   <div class="card"><div class="lbl">Casos (pertinência fuzzy 0–1)</div><div id="fsTbl"></div></div></div>
+   <div class="interp" id="fsInt"></div>`;
+  function cfgUI(){
+   $('#fsCfg',p).innerHTML=conds.map(([k,lab])=>`<div style="display:flex;align-items:center;gap:8px;margin:7px 0">
+     <span style="flex:1;font-size:13.5px;color:var(--navy);font-weight:600">${lab}</span>
+     <div class="btnrow" data-k="${k}">
+       <button class="bspick st" data-v="1">presente</button>
+       <button class="bspick st" data-v="0">ausente</button>
+       <button class="bspick st" data-v="null">indif.</button></div></div>`).join('');
+   $('#fsCfg',p).querySelectorAll('[data-k]').forEach(g=>{
+     const k=g.dataset.k;
+     g.querySelectorAll('.st').forEach(b=>{
+       const val=b.dataset.v==='null'?null:+b.dataset.v;
+       if(cfg[k]===val)b.style.cssText='background:var(--navy);color:#fff;border-color:var(--navy)';
+       b.onclick=()=>{cfg[k]=val;cfgUI();calc();};
+     });
+   });
+  }
+  function calc(){
+   let sumC=0,sumMin=0,sumY=0;
+   cases.forEach(c=>{let mem=1,used=false;
+     for(const k in cfg){if(cfg[k]===null)continue;used=true;const v=cfg[k]===1?c[k]:1-c[k];mem=Math.min(mem,v);}
+     if(!used)mem=0; sumC+=mem;sumMin+=Math.min(mem,c.Y);sumY+=c.Y;});
+   const cons=sumC?sumMin/sumC:0, cov=sumY?sumMin/sumY:0;
+   $('#fsStats',p).innerHTML=`<div class="stat"><div class="v" style="color:${cons>=0.8?'#2E7D5B':'#B5483B'}">${fmt(cons,2)}</div><div class="k">Consistência</div></div>
+     <div class="stat"><div class="v">${fmt(cov,2)}</div><div class="k">Cobertura</div></div>`;
+   const label=conds.filter(([k])=>cfg[k]!=null).map(([k,l])=>cfg[k]?l:'~'+l).join(' · ')||'(nenhuma condição)';
+   $('#fsInt',p).innerHTML=cons>=0.8
+     ? `A receita <b>${label}</b> é <b>suficiente</b> para a escolha da Mills (consistência ${fmt(cons,2)}, cobre ${Math.round(cov*100)}% dos casos). Diferente de regressão, o fsQCA admite <b>vários caminhos</b> para o mesmo resultado.`
+     : `A configuração <b>${label}</b> ainda não é suficiente (consistência ${fmt(cons,2)} < 0,80). Acrescente uma condição forte como SLA ou suporte.`;
+  }
+  function tbl(){
+   let h=`<table class="dm"><tr><th>Caso</th>${conds.map(c=>`<th>${c[1].split(' ')[0]}</th>`).join('')}<th>Mills</th></tr>`;
+   cases.forEach((c,i)=>{h+=`<tr><td>C${i+1}</td>`+conds.map(([k])=>`<td>${fmt(c[k],1)}</td>`).join('')+`<td style="font-weight:700;color:${c.Y>=.6?'#2E7D5B':'#5B6B86'}">${fmt(c.Y,1)}</td></tr>`;});
+   $('#fsTbl',p).innerHTML=h+'</table>';
+  }
+  cfgUI();tbl();calc();
+ }});
+
+/* -------- 7. NCA -------- */
+add({id:'nca',grp:'Oportunidades',num:'B5',name:'NCA — condições necessárias',
+ question:'Sem qual atributo a Mills nunca é escolhida?',
+ tel:'Mesmas escalas do survey (ex.: nível de SLA × probabilidade de escolha)',
+ bo:'Linha de teto (ceiling) → tamanho do efeito de necessidade (d)',
+ build(p){
+  let pts=[{x:90,y:95},{x:80,y:85},{x:72,y:70},{x:85,y:62},{x:62,y:48},{x:95,y:80},{x:76,y:44},{x:88,y:90},{x:68,y:55},{x:58,y:38}];
+  let mills={x:50,y:30,drag:true};
+  p.innerHTML=`<div class="grid12">
+   <div class="card"><div class="lbl">Ponto da Mills (arraste no gráfico)</div>
+     <div class="slider"><div class="top"><span>Nível de SLA</span><b id="ncaPx"></b></div><input type="range" id="ncaX" min="0" max="100" value="50"></div>
+     <div class="slider"><div class="top"><span>Probabilidade de escolha</span><b id="ncaPy"></b></div><input type="range" id="ncaY" min="0" max="100" value="30"></div>
+     <div class="readout" id="ncaStats"></div></div>
+   <div class="card"><div class="lbl">SLA (necessário) × escolha</div><div id="ncaChart"></div>
+     <p style="font-size:11.5px;color:var(--mute);margin-top:6px">A área hachurada (alto resultado, baixo SLA) está vazia: sem SLA não há escolha. Leve a Mills para lá e veja a necessidade desaparecer.</p></div></div>
+   <div class="interp" id="ncaInt"></div>`;
+  const w=440,h=280,pad={l:38,r:14,t:14,b:30};
+  const X=v=>pad.l+(v/100)*(w-pad.l-pad.r), Y=v=>pad.t+(1-v/100)*(h-pad.t-pad.b);
+  function ceil(all){const grid=[];for(let x=0;x<=100;x+=2){const c=Math.max(0,...all.filter(p2=>p2.x<=x).map(p2=>p2.y));grid.push({x,c});}return grid;}
+  function up(){
+   mills.x=+$('#ncaX',p).value; mills.y=+$('#ncaY',p).value;
+   $('#ncaPx',p).textContent=mills.x; $('#ncaPy',p).textContent=mills.y;
+   const all=[...pts,mills]; const cg=ceil(all);
+   let empty=0;cg.forEach(g=>empty+=(100-g.c)); const d=(empty*2)/(100*100);
+   let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" class="scatter-wrap" id="ncaSvg">`;
+   // empty ceiling zone (above the ceiling step)
+   let poly=`M ${X(0)} ${Y(100)} `; cg.forEach(g=>poly+=`L ${X(g.x)} ${Y(g.c)} `); poly+=`L ${X(100)} ${Y(100)} Z`;
+   s+=`<path d="${poly}" fill="#FBF3E4" stroke="none"/>`;
+   let cl='';cg.forEach((g,i)=>cl+=(i?'L':'M')+X(g.x)+' '+Y(g.c)); s+=`<path d="${cl}" fill="none" stroke="#D4931B" stroke-width="2"/>`;
+   for(let g=0;g<=100;g+=25){s+=`<text x="${X(g)}" y="${h-9}" font-size="10" fill="#9aa6bb" text-anchor="middle">${g}</text>`;s+=`<text x="6" y="${Y(g)+4}" font-size="10" fill="#9aa6bb">${g}</text>`;}
+   pts.forEach(pt=>s+=`<circle cx="${X(pt.x)}" cy="${Y(pt.y)}" r="4.5" fill="#1A3F73" stroke="#fff"/>`);
+   s+=`<circle cx="${X(mills.x)}" cy="${Y(mills.y)}" r="7" fill="#D4931B" stroke="#fff" stroke-width="2"/><text x="${X(mills.x)+9}" y="${Y(mills.y)+4}" font-size="10.5" font-weight="700" fill="#0D1C3B">Mills</text>`;
+   s+='</svg>';
+   $('#ncaChart',p).innerHTML=s; bindDrag();
+   const lvl=d>=0.5?'forte':d>=0.3?'moderada':d>=0.1?'fraca':'irrelevante';
+   $('#ncaStats',p).innerHTML=`<div class="stat"><div class="v">${fmt(d,2)}</div><div class="k">Efeito (d)</div></div><div class="stat"><div class="v">${lvl}</div><div class="k">Necessidade</div></div>`;
+   $('#ncaInt',p).innerHTML= d>=0.3
+     ? `Necessidade <b>${lvl}</b> (d=${fmt(d,2)}): um <b>SLA alto é condição necessária</b> — sem ele, a alta probabilidade de escolha não acontece, por melhor que sejam os outros atributos. Necessário, mas não suficiente.`
+     : `Ao colocar a Mills no canto vazio, o teto subiu e a necessidade caiu para <b>${fmt(d,2)}</b>: agora há casos com escolha alta sem SLA, então o SLA deixa de ser necessário.`;
+  }
+  function bindDrag(){
+   const svg=$('#ncaSvg',p); if(!svg)return;
+   const move=ev=>{const r=svg.getBoundingClientRect();const cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;const cy=(ev.touches?ev.touches[0].clientY:ev.clientY)-r.top;
+     const vx=(cx/r.width)*w, vy=(cy/r.height)*h;
+     let nx=Math.round(((vx-pad.l)/(w-pad.l-pad.r))*100), ny=Math.round((1-(vy-pad.t)/(h-pad.t-pad.b))*100);
+     nx=Math.max(0,Math.min(100,nx));ny=Math.max(0,Math.min(100,ny));
+     $('#ncaX',p).value=nx;$('#ncaY',p).value=ny;up();};
+   let dragging=false;
+   svg.addEventListener('mousedown',()=>dragging=true);
+   window.addEventListener('mouseup',()=>dragging=false);
+   svg.addEventListener('mousemove',e=>{if(dragging)move(e);});
+   svg.addEventListener('touchstart',e=>{move(e);e.preventDefault();},{passive:false});
+   svg.addEventListener('touchmove',e=>{move(e);e.preventDefault();},{passive:false});
+  }
+  $('#ncaX',p).oninput=up; $('#ncaY',p).oninput=up; up();
+ }});
+
+/* -------- 8. Análise de Conteúdo (Bardin) -------- */
+add({id:'bardin',grp:'Dores',num:'B3',name:'Análise de Conteúdo (Bardin)',
+ question:'Quais são as dores mais frequentes nas respostas abertas?',
+ tel:'Perguntas abertas gravadas e transcritas, com consentimento',
+ bo:'Categorização temática → mapa de dores priorizadas',
+ build(p){
+  const cats=[['Indisponib.','#B5483B'],['Atraso/Logística','#D4931B'],['Suporte técnico','#1A3F73'],['Preço/Cobrança','#2E7D5B'],['Documentação/SLA','#6D4C9F']];
+  const verb=[
+   {t:'"O equipamento atrasou dois dias e parou minha obra."',c:1},
+   {t:'"Quando quebra, demora demais pra mandar técnico."',c:2},
+   {t:'"A plataforma simplesmente não estava disponível na data."',c:0},
+   {t:'"A fatura veio diferente do combinado, tive que contestar."',c:3},
+   {t:'"Faltou documentação de segurança no contrato."',c:4},
+   {t:'"Pedi um modelo e veio outro, sem aviso."',c:null},
+   {t:'"O suporte não atende no fim de semana."',c:null},
+   {t:'"Cobraram reajuste sem explicar o índice."',c:null},
+   {t:'"Indisponibilidade recorrente na região de mineração."',c:null}];
+  p.innerHTML=`<div class="grid12">
+   <div class="card"><div class="lbl">Verbatins — clique para categorizar</div><div id="bdList" style="max-height:380px;overflow:auto"></div></div>
+   <div class="card"><div class="lbl">Mapa de dores (frequência)</div><div id="bdChart"></div></div></div>
+   <div class="interp" id="bdInt"></div>`;
+  function draw(){
+   const counts=cats.map((_,ci)=>verb.filter(v=>v.c===ci).length);
+   const data=cats.map((c,i)=>({label:c[0],value:counts[i],color:c[1]})).sort((a,b)=>b.value-a.value);
+   $('#bdChart',p).innerHTML=barChart(data,{max:Math.max(3,...counts),fmtV:v=>v});
+   const done=verb.filter(v=>v.c!=null).length;
+   const top=data[0];
+   $('#bdInt',p).innerHTML= done<verb.length
+     ? `${done}/${verb.length} categorizados. A categorização do Bardin transforma falas soltas em <b>frequências comparáveis</b> — base do mapa de dores priorizadas.`
+     : `Categorização completa. A dor mais frequente é <b>${top.label}</b> (${top.value}), que vira prioridade na recomendação comercial: quebrar essa dor é argumento de conquista.`;
+  }
+  function list(){
+   const L=$('#bdList',p);L.innerHTML='';
+   verb.forEach((v,vi)=>{const d=ce('div','verbatim');
+     d.innerHTML=`<p class="q">${v.t}</p>`;
+     const cc=ce('div','cats');
+     cats.forEach((c,ci)=>{const b=ce('button','chip-cat'+(v.c===ci?' on':''),c[0]);
+       if(v.c===ci)b.style.background=c[1];
+       b.onclick=()=>{v.c=(v.c===ci?null:ci);list();draw();};
+       cc.appendChild(b);});
+     d.appendChild(cc);L.appendChild(d);});
+  }
+  list();draw();
+ }});
+
+/* -------- 9. Monte Carlo -------- */
+add({id:'mc',grp:'Transversal',num:'★',name:'Simulação de Monte Carlo',
+ question:'Qual a faixa provável de margem dado o risco de preço e demanda?',
+ tel:'Alimenta-se das faixas coletadas (preço, aceitação, volume, custo)',
+ bo:'Milhares de cenários → distribuição da margem (P10/P50/P90)',
+ build(p){
+  let prm={pmin:450,pmod:600,pmax:800,acc:45,vmin:20,vmod:40,vmax:70,cmod:320};
+  p.innerHTML=`<div class="grid12">
+   <div class="card"><div class="lbl">Premissas (distribuições)</div>
+     <div class="slider"><div class="top"><span>Diária mais provável</span><b id="mcP"></b></div><input type="range" id="mcPmod" min="450" max="800" value="600" step="10"></div>
+     <div class="slider"><div class="top"><span>Aceitação média</span><b id="mcA"></b></div><input type="range" id="mcAcc" min="20" max="80" value="45"></div>
+     <div class="slider"><div class="top"><span>Volume mais provável (locações)</span><b id="mcV"></b></div><input type="range" id="mcVmod" min="20" max="70" value="40"></div>
+     <div class="slider"><div class="top"><span>Custo unitário mais provável</span><b id="mcC"></b></div><input type="range" id="mcCmod" min="220" max="450" value="320" step="10"></div>
+     <div class="btnrow"><button class="act" id="mcRun">Rodar 4.000 cenários</button></div>
+     <div class="readout" id="mcStats" style="margin-top:14px"></div></div>
+   <div class="card"><div class="lbl">Distribuição da margem simulada</div><div id="mcChart"></div></div></div>
+   <div class="interp" id="mcInt"></div>`;
+  function tri(u,a,m,b){const fc=(m-a)/(b-a);return u<fc?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m));}
+  function run(){
+   const r=rng(7),N=4000,out=[];
+   const pmod=+$('#mcPmod',p).value, acc0=+$('#mcAcc',p).value/100, vmod=+$('#mcVmod',p).value, cmod=+$('#mcCmod',p).value;
+   for(let i=0;i<N;i++){
+     const preco=tri(r(),pmod-150,pmod,pmod+200);
+     const aceit=Math.max(0,Math.min(1,acc0+0.10*((r()+r()+r()-1.5))));
+     const vol=tri(r(),Math.max(5,vmod-20),vmod,vmod+30);
+     const custo=tri(r(),cmod-70,cmod,cmod+100);
+     out.push((preco-custo)*vol*aceit);
+   }
+   out.sort((a,b)=>a-b);
+   const q=pp=>out[Math.floor(pp*N)];
+   const p10=q(0.1),p50=q(0.5),p90=q(0.9),mn=out[0],mx=out[N-1];
+   // histogram
+   const bins=24,bw=(mx-mn)/bins,hist=Array(bins).fill(0);
+   out.forEach(v=>{let bi=Math.floor((v-mn)/bw);if(bi>=bins)bi=bins-1;hist[bi]++;});
+   const hmx=Math.max(...hist);
+   const w=440,h=250,pad={l:14,r:14,t:12,b:28};
+   const bwid=(w-pad.l-pad.r)/bins;
+   const X=v=>pad.l+((v-mn)/(mx-mn))*(w-pad.l-pad.r);
+   let s=`<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+   hist.forEach((c,i)=>{const bh=(c/hmx)*(h-pad.t-pad.b);const x=pad.l+i*bwid;const cx=mn+(i+.5)*bw;
+     const col=cx<p10?'#cdd6e6':cx>p90?'#cdd6e6':'#1A3F73';
+     s+=`<rect x="${x+0.5}" y="${h-pad.b-bh}" width="${bwid-1}" height="${bh}" fill="${col}" rx="1"/>`;});
+   [[p10,'P10'],[p50,'P50'],[p90,'P90']].forEach(([v,lab])=>{s+=`<line x1="${X(v)}" y1="${pad.t}" x2="${X(v)}" y2="${h-pad.b}" stroke="#D4931B" stroke-width="${lab==='P50'?2:1.3}" stroke-dasharray="${lab==='P50'?'':'3 3'}"/><text x="${X(v)}" y="${pad.t+10}" font-size="9.5" fill="#D4931B" text-anchor="middle" font-weight="700">${lab}</text>`;});
+   [mn,p50,mx].forEach(v=>s+=`<text x="${X(v)}" y="${h-9}" font-size="9.5" fill="#9aa6bb" text-anchor="middle">${BRL(v)}</text>`);
+   s+='</svg>'; $('#mcChart',p).innerHTML=s;
+   $('#mcStats',p).innerHTML=`<div class="stat"><div class="v">${BRL(p10)}</div><div class="k">P10 (pessimista)</div></div>
+     <div class="stat"><div class="v">${BRL(p50)}</div><div class="k">P50 (mediana)</div></div>
+     <div class="stat"><div class="v">${BRL(p90)}</div><div class="k">P90 (otimista)</div></div>`;
+   $('#mcInt',p).innerHTML=`Em 90% dos cenários a margem fica entre <b>${BRL(p10)}</b> e <b>${BRL(p90)}</b>, com mediana de <b>${BRL(p50)}</b>. Em vez de um número único, o Monte Carlo entrega a <b>faixa de risco</b> — essencial para decidir pricing sob incerteza.`;
+  }
+  ['mcPmod','mcAcc','mcVmod','mcCmod'].forEach(id=>$('#'+id,p).oninput=()=>{lab();});
+  function lab(){$('#mcP',p).textContent=BRL(+$('#mcPmod',p).value);$('#mcA',p).textContent=$('#mcAcc',p).value+'%';$('#mcV',p).textContent=$('#mcVmod',p).value;$('#mcC',p).textContent=BRL(+$('#mcCmod',p).value);}
+  $('#mcRun',p).onclick=run; lab(); run();
+ }});
+
+/* ============ descrições didáticas ============ */
+const DESC={
+ bws:`Em vez de pedir uma nota de importância para cada atributo — onde quase tudo acaba virando "muito importante" — o BWS mostra poucos itens por vez e pede só o <b>mais</b> e o <b>menos</b> importante. Repetindo isso em conjuntos balanceados, obtém-se um ranking em escala de razão, livre do viés de quem dá nota alta para tudo. Foi proposto por Jordan Louviere nos anos 1990.`,
+ vw:`O <i>Price Sensitivity Meter</i> pergunta a cada pessoa quatro preços: a partir de quanto o produto fica caro demais, caro, barato e barato demais. Cruzando as respostas de todos, encontra-se a <b>faixa de preço</b> que o mercado aceita e o ponto de menor resistência. Útil quando ainda não há preço de referência definido.`,
+ gg:`Apresenta-se uma escada de preços e, a cada degrau, pergunta-se se a pessoa alugaria. A proporção que aceita em cada preço desenha a curva de demanda; multiplicada pelo preço, ela revela o valor que <b>maximiza a receita</b>. É direto e fácil de aplicar por telefone.`,
+ topsis:`Compara várias alternativas (aqui, fornecedores) em vários critérios ao mesmo tempo. Calcula a distância de cada uma até a <b>solução ideal</b> (o melhor em tudo) e até a pior solução; quem fica mais perto do ideal e mais longe do pior vence. O resultado é uma nota de proximidade de 0 a 1 que ordena os concorrentes.`,
+ dea:`Mede <b>eficiência relativa</b>: quanto de resultado (serviço percebido) cada fornecedor entrega por unidade de recurso (preço da diária). Quem oferece mais serviço pelo menor preço forma a <b>fronteira</b>; os demais ficam abaixo dela, com uma nota que indica o quanto precisariam melhorar para alcançá-la.`,
+ fsqca:`Em vez de procurar "o fator" que explica o resultado, busca <b>combinações de condições</b> que, juntas, levam a ele — aceitando que vários caminhos diferentes produzam o mesmo efeito. Usa lógica de conjuntos (consistência e cobertura), não correlação. Ideal para revelar "receitas" de conquista de clientes.`,
+ nca:`Pergunta se um atributo é uma <b>condição necessária</b>: algo sem o qual o resultado não acontece, mesmo que sozinho não baste. Procura um "canto vazio" no gráfico — se ninguém tem resultado alto com o atributo baixo, ele é necessário. Complementa a regressão, que fala de média, não de pré-requisito.`,
+ bardin:`Método clássico para transformar texto livre (respostas abertas, entrevistas) em <b>categorias contáveis</b>. Leem-se as falas, agrupam-se por tema e contam-se as frequências, revelando o que mais aparece. Dá rigor e comparabilidade ao que, de outro modo, seria só impressão.`,
+ mc:`Quando as entradas são incertas (preço, demanda, custo), em vez de chutar um único número, sorteiam-se <b>milhares de cenários</b> a partir de distribuições plausíveis. O resultado é uma faixa de desfechos com probabilidades (P10/P50/P90), que mostra o <b>risco</b> — e não apenas a média.`
+};
+
+/* ============ build nav + panels ============ */
+const groups=['Preço','Atributos','Imagem','Dores','Oportunidades','Transversal'];
+const nav=$('#nav'), main=$('#main');
+groups.forEach(g=>{
+  const items=T.filter(t=>t.grp===g); if(!items.length)return;
+  nav.appendChild(ce('div','grp',g));
+  items.forEach(t=>{
+    const b=ce('button',null,`<span class="n">${t.num}</span><span>${t.name}</span>`);
+    b.dataset.id=t.id; b.onclick=()=>show(t.id); nav.appendChild(b);
+  });
+});
+T.forEach(t=>{
+  const panel=ce('section','panel'); panel.id='panel-'+t.id;
+  panel.innerHTML=`<div class="tnum">Bloco ${t.num} · ${t.grp}</div><h2>${t.name}</h2>
+    <p class="q">${t.question}</p>
+    <div class="cati"><span class="chip tel">📞 No telefone — ${t.tel}</span><span class="chip bo">🧮 No back-office — ${t.bo}</span></div>
+    <div class="about"><span class="about-l">O que é</span>${DESC[t.id]||''}</div>
+    <div class="body"></div>`;
+  main.appendChild(panel);
+  t._built=false; t._panel=panel;
+});
+function show(id){
+  T.forEach(t=>{
+    const on=t.id===id;
+    t._panel.classList.toggle('active',on);
+    nav.querySelector(`button[data-id="${t.id}"]`).classList.toggle('active',on);
+    if(on&&!t._built){t.build($('.body',t._panel));t._built=true;}
+  });
+  if(window.innerWidth<=760)nav.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+show(T[0].id);
+</script>
+</body>
+</html>
